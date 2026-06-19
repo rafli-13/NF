@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>NueFinance Pro - Aplikasi Pencatatan Keuangan Digital Terbaik</title>
+  
+  <meta name="description" content="NueFinance Pro adalah sistem informasi manajemen keuangan pribadi digital. Catat pemasukan, pengeluaran, utang, piutang, dan unduh laporan secara mudah.">
+  <meta name="keywords" content="NueFinance, NueFinance Pro, pencatatan keuangan, application keuangan, dompet digital, kelola utang piutang">
+  <meta name="author" content="NueFinance">
+
+  <meta name="theme-color" content="#0d0d0d">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div id="customToast" class="toast hidden" data-print-ignore="true"></div>
+
+  <div id="splash-screen" data-print-ignore="true">
+    <div class="splash-content">
+      <div class="splash-logo" style="font-size: 80px; margin-bottom: 20px; text-shadow: 0 0 20px rgba(212,175,55,0.5);">👑</div>
+      <h1 class="glow-text"><span class="txt-white">NUE</span><span class="txt-gold">FINANCE</span></h1>
+      <div class="loader"></div>
+    </div>
+  </div>
+
+  <div id="pin-screen" class="hidden auth-wrapper" data-print-ignore="true">
+    <div class="auth-hero">
+      <div class="login-logo-img" style="font-size: 120px; text-shadow: 0 0 30px rgba(212,175,55,0.4);">💰</div>
+    </div>
+    <div class="auth-card glass">
+      <div class="auth-header">
+        <h2>Selamat Datang, <span id="welcomeName" style="color: #d4af37;">User</span></h2>
+        <p>Masukkan PIN keamanan Anda</p>
+      </div>
+      <div class="pin-input-wrapper">
+        <input type="password" id="pinInput" maxlength="4" placeholder="••••" autofocus>
+      </div>
+      <button onclick="checkPin()" class="btn-login-main">Masuk ke Dompet</button>
+      <button id="createPinBtn" onclick="toggleRegisterModal(true)" class="btn-login-sub">Buat Akun & PIN Baru</button>
+    </div>
+    <div class="bg-blur"></div>
+  </div>
+
+  <div id="app" class="hidden">
+    <header data-print-ignore="true">
+      <div class="header-logo-area">
+        <span style="font-size: 24px;">💎</span>
+        <h1><span style="color:#d4af37;">NUE</span><span style="color:#ffffff;">FINANCE</span></h1>
+      </div>
+      <div class="header-actions">
+        <button onclick="toggleSettingsModal()" title="Pengaturan">⚙️</button>
+        <button onclick="backupData()" title="Backup">💾</button>
+        <button onclick="restoreData()" title="Restore">📂</button>
+      </div>
+    </header>
+
+    <div id="settingsModal" class="modal hidden" data-print-ignore="true">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>⚙️ Pengaturan Aplikasi</h3>
+        </div>
+        <div class="modal-body" style="max-height: 70vh; overflow-y: auto; padding-right: 5px;">
+          <label>Nama Pemilik Akun:</label>
+          <input type="text" id="userName" placeholder="Masukkan nama Anda">
+
+          <label>💵 Saldo Awal Tunai:</label>
+          <input type="text" id="initCash" placeholder="Rp 0">
+          
+          <label>🏦 Saldo Awal Bank:</label>
+          <input type="text" id="initBank" placeholder="Rp 0">
+          
+          <label>📱 Saldo Awal E-Wallet:</label>
+          <input type="text" id="initEWallet" placeholder="Rp 0">
+
+          <label>🎯 Target Tabungan Bulan Ini:</label>
+          <input type="text" id="target" placeholder="Rp 0">
+
+          <div style="border-top: 1px solid #2d2d2d; margin-top: 15px; padding-top: 10px;">
+            <label style="color: #d4af37;">🏷️ Manajemen Kategori Mutasi</label>
+            <div style="display: flex; gap: 5px; margin-top: 5px;">
+              <input type="text" id="newCategoryInput" placeholder="Kategori baru..." style="margin:0;">
+              <button onclick="addNewCategoryFromModal()" style="padding: 8px 12px; font-size:12px;">Tambah</button>
+            </div>
+            <div id="modalCategoryContainer" class="modal-category-list"></div>
+          </div>
+          
+          <div class="modal-footer-buttons">
+            <button onclick="saveSettingsFromModal()" class="btn-save-modal">Simpan & Selesai</button>
+            <button onclick="toggleSettingsModal()" class="btn-close-modal">Batal</button>
+          </div>
+          
+          <button onclick="resetAllData()" style="background:#e74c3c; color:white; margin-top:25px; width:100%; border-radius: 8px; padding: 10px; font-weight: bold; font-size:12px;">⚠️ Reset Semua Data</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="pdfPrintHeader" class="pdf-only-header">
+      <div class="pdf-kop-container">
+        <div class="pdf-kop-main">
+          <div style="font-size: 36px; margin-right: 10px;">👑</div>
+          <div class="pdf-kop-title">
+            <h1>NUEFINANCE PRO</h1>
+            <p>Sistem Informasi Manajemen & Laporan Keuangan Digital</p>
+          </div>
+        </div>
+        <div class="pdf-kop-divider"></div>
+        <div class="pdf-kop-meta">
+          <div><strong>Nama Pemilik:</strong> <span id="pdfOwnerName">User</span></div>
+          <div><strong>Tanggal Cetak:</strong> <span id="pdfPrintDate">-</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard">
+      <div class="card stat-card full-width">
+        <div class="balance-title-area" data-print-ignore="true">
+          <h3>Total Saldo Gabungan</h3>
+          <button onclick="toggleBlurBalance()" id="blindBtn" class="btn-blind">👁️</button>
+        </div>
+        <h3 class="pdf-only-title" style="display:none;">Total Saldo Gabungan</h3>
+        <p id="balance">Rp 0</p>
+      </div>
+      <div class="card stat-card">
+        <h3>Total Pemasukan</h3>
+        <p id="income">Rp 0</p>
+      </div>
+      <div class="card stat-card">
+        <h3>Total Pengeluaran</h3>
+        <p id="expense">Rp 0</p>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>💵 Status Dompet Digital</h2>
+      <div class="wallet-container">
+        <div class="wallet-item"><span>💵 Uang Tunai:</span><strong id="wCash" class="wallet-val">Rp 0</strong></div>
+        <div class="wallet-item"><span>🏦 Rekening Bank:</span><strong id="wBank" class="wallet-val">Rp 0</strong></div>
+        <div class="wallet-item"><span>📱 Saldo E-Wallet:</span><strong id="wEWallet" class="wallet-val">Rp 0</strong></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🤝 Ringkasan Utang & Piutang</h2>
+      <div class="wallet-container">
+        <div class="wallet-item" style="border-left: 4px solid #e74c3c;">
+          <span>🔴 Utang:</span>
+          <strong id="totalUtang" style="color: #e74c3c;">Rp 0</strong>
+        </div>
+        <div class="wallet-item" style="border-left: 4px solid #2ecc71;">
+          <span>🟢 Piutang:</span>
+          <strong id="totalPiutang" style="color: #2ecc71;">Rp 0</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" data-print-ignore="true">
+      <h2>💸 Tambah Transaksi</h2>
+      <select id="type" onchange="handleTransactionTypeChange()">
+        <option value="expense">Pengeluaran (-)</option>
+        <option value="income">Pemasukan (+)</option>
+        <option value="transfer">🔄 Pindah Buku / Transfer Antar Dompet</option>
+        <option value="utang">🔴 Tambah Utang Baru</option>
+        <option value="piutang">🟢 Tambah Piutang Baru</option>
+      </select>
+      
+      <div id="walletSelectionArea">
+        <label id="walletLabel">Dari Dompet / Akun:</label>
+        <select id="wallet">
+          <option value="cash">💵 Uang Tunai</option>
+          <option value="bank">🏦 Rekening Bank</option>
+          <option value="ewallet">📱 Saldo E-Wallet</option>
+        </select>
+      </div>
+
+      <div id="transferTargetArea" class="hidden">
+        <label>Ke Dompet Tujuan:</label>
+        <select id="walletTarget">
+          <option value="cash">💵 Uang Tunai</option>
+          <option value="bank">🏦 Rekening Bank</option>
+          <option value="ewallet">📱 Saldo E-Wallet</option>
+        </select>
+      </div>
+
+      <div id="categoryArea">
+        <label>Kategori:</label>
+        <select id="category"></select>
+      </div>
+
+      <label>Nominal Keuangan (Otomatis titik saat diketik):</label>
+      <input type="text" id="amount" placeholder="Nominal atau rumus matematika">
+      <label>Tanggal:</label>
+      <input type="date" id="date">
+      <label>Catatan/Keterangan:</label>
+      <input type="text" id="note" placeholder="Catatan Tambahan (Misal: Utang ke Budi)">
+      <button onclick="addTransaction()" style="width:100%; margin-top: 10px;">Tambah Transaksi</button>
+    </section>
+
+    <section class="card" data-print-ignore="true">
+      <h2>🎯 Capaian Target Tabungan</h2>
+      <div class="progress"><div id="progressBar" class="progress-bar"></div></div>
+      <p id="progressText">0%</p>
+    </section>
+
+    <section class="card" id="chartSection" data-print-ignore="true">
+      <h2>📊 Analisis Keuangan Digital</h2>
+      <div class="chart-wrapper-flex">
+        <div class="chart-box">
+          <p class="chart-sub-title">Pembagian Kategori (Bulan Ini)</p>
+          <canvas id="expenseChart"></canvas>
+        </div>
+        <div class="chart-box">
+          <p class="chart-sub-title">Tren Pengeluaran (Multi-Bulan)</p>
+          <canvas id="trendChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="reportArea">
+      <div class="history-header" data-print-ignore="true">
+        <h2>📄 Riwayat Transaksi</h2>
+        <div class="filter-group">
+          <select id="filterMonth" onchange="updateUI()">
+            <option value="all">Semua Bulan</option>
+            <option value="01">Januari</option><option value="02">Februari</option>
+            <option value="03">Maret</option><option value="04">April</option>
+            <option value="05">Mei</option><option value="06">Juni</option>
+            <option value="07">Juli</option><option value="08">Agustus</option>
+            <option value="09">September</option><option value="10">Oktober</option>
+            <option value="11">November</option><option value="12">Desember</option>
+          </select>
+          <select id="filterCategory" onchange="updateUI()">
+            <option value="all">Semua Kategori</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="export-buttons" data-print-ignore="true">
+        <button onclick="exportToCSV()" style="background:#2ecc71; color:black; flex:1;">📊 Unduh CSV</button>
+        <button onclick="exportToPDF()" style="background:#e74c3c; color:white; flex:1;">📕 Cetak PDF Laporan</button>
+      </div>
+
+      <h2 class="pdf-only-title" style="display:none; font-size:14px; font-weight:bold; margin-top:15px; margin-bottom:5px;">📋 Riwayat Transaksi</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Tanggal</th>
+            <th>Kategori & Keterangan</th>
+            <th>Jumlah</th>
+            <th data-print-ignore="true" style="text-align: center; width: 50px;">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="history"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <div id="registerModal" class="modal hidden" data-print-ignore="true">
+    <div class="modal-content" style="max-width: 360px;">
+      <div class="modal-header">
+        <h3>🔐 Buat Akun & PIN Baru</h3>
+      </div>
+      <div class="modal-body">
+        <label>Nama Anda:</label>
+        <input type="text" id="regNameInput" placeholder="Masukkan nama panggilan Anda">
+        
+        <label>PIN Keamanan Baru (4 Angka):</label>
+        <input type="password" id="regPinInput" maxlength="4" placeholder="••••" style="text-align: center; font-size: 22px; letter-spacing: 8px;">
+        
+        <div class="modal-footer-buttons">
+          <button onclick="executeCreateAccount()" class="btn-save-modal" style="background: #d4af37;">Daftar Akun</button>
+          <button onclick="toggleRegisterModal(false)" class="btn-close-modal" style="margin: 0;">Batal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="modal hidden" data-print-ignore="true">
+    <div class="modal-content" style="max-width: 340px; text-align: center;">
+      <div class="modal-header" style="border: none; margin-bottom: 5px;">
+        <h3 id="confirmTitle" style="color: #ff7675; font-size: 18px;">⚠️ Konfirmasi Tindakan</h3>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" style="font-size: 13px; color: #bbb; margin-bottom: 20px; line-height: 1.5;">Apakah Anda yakin ingin mengeksekusi perintah ini?</p>
+        <div class="modal-footer-buttons">
+          <button id="btnConfirmYes" style="background: #e74c3c; color: white; flex: 1; padding: 10px; border-radius: 8px; font-weight: bold;">Ya, Lanjutkan</button>
+          <button onclick="closeCustomConfirm()" class="btn-close-modal" style="flex: 1; padding: 10px; margin: 0; border-radius: 8px;">Batal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="restoreFile" hidden>
+  <script src="app.js"></script>
+</body>
+</html>

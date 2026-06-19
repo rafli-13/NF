@@ -1,0 +1,521 @@
+/* ==========================================================================
+   NUEFINANCE PRO v11.3 - Complete Architecture with Adjusted Branding & Masking
+   ========================================================================== */
+
+:root {
+  --bg-main: #0d0d0d;
+  --bg-card: #171717;
+  --bg-input: #1e1e1e;
+  --accent-gold: #d4af37;
+  --accent-red: #e74c3c;
+  --accent-green: #2ecc71;
+  --accent-blue: #3498db;
+  --text-primary: #ffffff;
+  --text-secondary: #bbb;
+  --text-muted: #666;
+  --border-color: #2d2d2d;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Urbanist', sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  padding: 20px;
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Splash Screen Adjustment untuk Emoji */
+#splash-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-main);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.splash-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.splash-logo {
+  animation: pulse 2s infinite ease-in-out;
+}
+
+/* Auth / PIN Screen Modern Layout */
+.auth-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 90vh;
+  position: relative;
+  padding: 10px;
+}
+.auth-hero {
+  text-align: center;
+  margin-bottom: -30px;
+  z-index: 2;
+}
+.login-logo-img {
+  animation: float 4s infinite ease-in-out;
+  display: inline-block;
+}
+.auth-card {
+  border-radius: 16px;
+  padding: 30px 24px;
+  border: 1px solid var(--border-color);
+  z-index: 2;
+  margin-top: 40px;
+}
+.glass {
+  background: rgba(23, 23, 23, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.auth-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+.auth-header h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.auth-header p {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+.pin-input-wrapper {
+  margin-bottom: 20px;
+}
+.pin-input-wrapper input {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 14px;
+  color: #fff;
+  font-size: 26px;
+  text-align: center;
+  letter-spacing: 12px;
+  font-weight: bold;
+}
+.pin-input-wrapper input:focus {
+  border-color: var(--accent-gold);
+  outline: none;
+  box-shadow: 0 0 10px rgba(212,175,55,0.2);
+}
+.btn-login-main {
+  width: 100%;
+  background: var(--accent-gold);
+  color: #000;
+  font-weight: 700;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 12px;
+}
+.btn-login-main:active {
+  transform: scale(0.98);
+}
+.btn-login-sub {
+  width: 100%;
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px dashed var(--border-color);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* Glow Typography */
+.glow-text {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+.txt-white { color: #ffffff; }
+.txt-gold { color: var(--accent-gold); text-shadow: 0 0 10px rgba(212,175,55,0.4); }
+
+/* Main Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+.header-logo-area {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.header-logo-area h1 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.header-actions button {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: #fff;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-left: 4px;
+  font-size: 14px;
+}
+
+/* Layout Cards */
+.card {
+  background-color: var(--bg-card);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border-color);
+}
+h2 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Dashboard Stat Cards */
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.stat-card {
+  margin-bottom: 0;
+}
+.full-width {
+  grid-column: span 2;
+}
+.balance-title-area {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.btn-blind {
+  background: transparent;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  font-size: 16px;
+}
+.stat-card h3 {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+.stat-card p {
+  font-size: 22px;
+  font-weight: 700;
+  margin-top: 4px;
+  transition: filter 0.2s ease;
+}
+
+/* Masking Blur Aktif */
+.blur-active {
+  filter: blur(6px) !important;
+  user-select: none;
+}
+
+/* Wallet and Debt Container */
+.wallet-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.wallet-item {
+  background: var(--bg-input);
+  padding: 12px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  border: 1px solid rgba(255,255,255,0.02);
+}
+.wallet-val {
+  font-size: 14px;
+  font-weight: 600;
+  transition: filter 0.2s ease;
+}
+
+/* Form Inputs UI */
+label {
+  display: block;
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 10px;
+  margin-bottom: 4px;
+}
+input[type="text"], input[type="password"], input[type="date"], select {
+  width: 100%;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--accent-gold);
+}
+button {
+  background-color: var(--accent-gold);
+  color: #0d0d0d;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Progress Target Bar */
+.progress {
+  background-color: var(--bg-input);
+  border-radius: 20px;
+  height: 10px;
+  overflow: hidden;
+  margin-top: 6px;
+  border: 1px solid var(--border-color);
+}
+.progress-bar {
+  background: linear-gradient(90deg, #b8972f, var(--accent-gold));
+  width: 0%;
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.5s ease-in-out;
+}
+#progressText {
+  font-size: 11px;
+  text-align: right;
+  margin-top: 4px;
+  color: var(--text-secondary);
+}
+
+/* Dual Charts Grid */
+.chart-wrapper-flex {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.chart-box {
+  background: var(--bg-input);
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+}
+.chart-sub-title {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+/* Table Area UI */
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.filter-group {
+  display: flex;
+  gap: 5px;
+}
+.filter-group select {
+  padding: 6px 8px;
+  font-size: 11px;
+  margin-bottom: 0;
+  width: auto;
+  background: var(--bg-input);
+}
+.export-buttons {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.export-buttons button {
+  padding: 8px;
+  font-size: 11px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+th {
+  text-align: left;
+  color: var(--text-secondary);
+  font-weight: 500;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--border-color);
+}
+td {
+  padding: 10px 4px;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  vertical-align: top;
+}
+.history-note-text {
+  display: block;
+  font-size: 10px;
+  color: #888;
+  margin-top: 2px;
+}
+.btn-delete-log {
+  background: transparent;
+  padding: 2px 6px;
+  font-size: 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(231,76,60,0.2);
+}
+.btn-delete-log:hover {
+  background: rgba(231,76,60,0.1);
+}
+
+/* Badge Badges */
+.badge-utang {
+  background: rgba(231,76,60,0.15);
+  color: #ff7675;
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: bold;
+  display: inline-block;
+  margin-bottom: 3px;
+}
+.badge-piutang {
+  background: rgba(46,204,113,0.15);
+  color: #2ecc71;
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: bold;
+  display: inline-block;
+  margin-bottom: 3px;
+}
+
+/* Premium Modals Popups Styling */
+.modal {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.8);
+  z-index: 10000;
+  display: flex; justify-content: center; align-items: center;
+  padding: 15px;
+}
+.modal-content {
+  background: #171717;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.modal-header {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+.modal-header h3 { font-size: 15px; font-weight: 600; }
+.modal-body { padding: 16px; }
+.modal-category-list {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  max-height: 110px; overflow-y: auto;
+  border: 1px solid var(--border-color);
+  padding: 8px; border-radius: 8px; margin-top: 8px;
+  background: var(--bg-main);
+}
+.tag-category {
+  background: #262626; font-size: 11px; padding: 4px 8px;
+  border-radius: 6px; display: flex; align-items: center; gap: 6px;
+}
+.tag-category span {
+  color: #e74c3c; cursor: pointer; font-weight: bold; font-size: 13px;
+}
+.modal-footer-buttons {
+  display: flex; gap: 8px; margin-top: 15px;
+}
+.btn-save-modal { flex: 2; padding: 10px; font-size: 12px; }
+.btn-close-modal {
+  flex: 1; background: #262626; color: #fff;
+  padding: 10px; font-size: 12px; border-radius: 8px; border:none; font-weight: bold;
+}
+
+/* Toast Engine */
+.toast {
+  position: fixed; bottom: -60px; left: 50%; transform: translateX(-50%);
+  background: #2ecc71; color: #000; padding: 12px 20px;
+  border-radius: 25px; font-size: 12px; font-weight: 700; z-index: 11000;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3); text-align: center;
+  white-space: nowrap; transition: bottom 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.toast.show { bottom: 30px; }
+
+/* Utilities Loader classes */
+.loader {
+  border: 3px solid #222; border-top: 3px solid var(--accent-gold);
+  border-radius: 50%; width: 24px; height: 24px;
+  animation: spin 1s linear infinite; margin-top: 20px;
+}
+.hidden { display: none !important; }
+
+/* Keyframe Animations */
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.08); opacity: 1; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+/* PDF Print styles */
+.pdf-only-header, .pdf-only-title {
+  display: none;
+}
+
+@media print {
+  body { background: #fff !important; color: #000 !important; padding: 0 !important; max-width: 100% !important; }
+  .card { background: #fff !important; border: 1px solid #000 !important; border-radius: 0 !important; margin-bottom: 15px !important; padding: 12px !important; color: #000 !important; }
+  .wallet-item { background: #fff !important; border: 1px solid #ccc !important; color: #000 !important; }
+  th { color: #000 !important; border-bottom: 2px solid #000 !important; }
+  td { color: #000 !important; border-bottom: 1px solid #ccc !important; }
+  .history-note-text { color: #555 !important; }
+  *[data-print-ignore="true"] { display: none !important; }
+  .pdf-only-header { display: block !important; margin-bottom: 20px; }
+  .pdf-only-title { display: block !important; color: #000 !important; }
+  .pdf-kop-container { border: 2px solid #000; padding: 15px; border-radius: 12px; }
+  .pdf-kop-main { display: flex; align-items: center; }
+  .pdf-kop-title h1 { font-size: 20px; letter-spacing: 1px; color:#000 !important; }
+  .pdf-kop-title p { font-size: 11px; color: #444; }
+  .pdf-kop-divider { height: 1px; background: #000; margin: 12px 0; }
+  .pdf-kop-meta { display: flex; justify-content: space-between; font-size: 11px; color: #000; }
+}
